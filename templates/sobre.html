@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Nossa história | Assados Valério's{% endblock %}
+{% block og_title %}Conheça o Assados Valério's{% endblock %}
+{% block description %}Conheça o jeito Assados Valério's de preparar carnes na brasa e reunir famílias em Jardim Matarazzo, São Paulo.{% endblock %}
+
+{% block content %}
+  <section class="page-hero page-hero--about" aria-labelledby="page-title">
+    <img src="{{ url_for('static', filename='img/ai/12_preparo_na_brasa.webp') }}" alt="Assados sendo preparados artesanalmente na brasa" width="1536" height="1024">
+    <div class="page-hero__shade" aria-hidden="true"></div>
+    <div class="container page-hero__content reveal is-visible">
+      <p class="eyebrow"><span></span> Nossa história</p>
+      <h1 id="page-title">A brasa acendeu <em>entre amigos</em></h1>
+      <p>Uma ideia simples: transformar o sabor do churrasco de fim de semana em comida feita com capricho para toda a região.</p>
+    </div>
+  </section>
+
+  <section class="section section--cream story-section" aria-labelledby="story-title">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <p class="eyebrow eyebrow--dark"><span></span> Sabor que virou propósito</p>
+        <h2 id="story-title">De uma resenha nasceu um lugar para <em>reunir gente.</em></h2>
+        <p>O Assados Valério's nasceu em uma conversa entre amigos e ganhou forma ao redor do fogo. O que começou com paixão por assar virou um compromisso: servir comida generosa, com sabor de casa e atendimento próximo.</p>
+        <p>Hoje, cada frango, costela, cupim ou pernil carrega a mesma ideia do começo — respeitar o tempo do preparo e fazer o cliente sentir que escolheu o almoço certo.</p>
+        <div class="story-signature">
+          <img src="{{ url_for('static', filename='img/logo-valerios.svg') }}" alt="Assados Valério's" width="220" height="90" loading="lazy">
+          <span>Jardim Matarazzo • São Paulo</span>
+        </div>
+      </div>
+      <div class="story-images reveal">
+        <figure class="story-images__main"><img src="{{ url_for('static', filename='img/ai/13_mesa_em_familia.webp') }}" alt="Almoço completo servido para uma família" width="768" height="512" loading="lazy"></figure>
+        <figure class="story-images__detail"><img src="{{ url_for('static', filename='img/ai/03_costela_assada.webp') }}" alt="Costela bovina assada lentamente" width="724" height="543" loading="lazy"></figure>
+        <span class="story-images__tag">Sabor que<br>aproxima</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-label="Nosso compromisso">
+    <div class="container manifesto__inner reveal">
+      <span class="manifesto__quote" aria-hidden="true">“</span>
+      <p>Não é só colocar carne no fogo. É cuidar do ponto, respeitar o tempo e entregar um sabor que faz todo mundo querer ficar mais um pouco à mesa.</p>
+      <span>O jeito Valério's de assar</span>
+    </div>
+  </section>
+
+  <section class="section section--cream values-section" aria-labelledby="values-title">
+    <div class="container">
+      <header class="section-heading section-heading--center reveal">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span></span> O que guia o nosso trabalho</p>
+          <h2 id="values-title">Simples no jeito. <em>Marcante no sabor.</em></h2>
+        </div>
+      </header>
+      <div class="values-grid">
+        <article class="value-card reveal"><span>01</span><h3>Capricho</h3><p>Do tempero à embalagem, cada detalhe precisa chegar bem feito.</p></article>
+        <article class="value-card reveal"><span>02</span><h3>Proximidade</h3><p>Atendimento direto e uma conversa simples para acertar o seu pedido.</p></article>
+        <article class="value-card reveal"><span>03</span><h3>Generosidade</h3><p>Comida gostosa, porções bem servidas e mesa cheia de bons momentos.</p></article>
+        <article class="value-card reveal"><span>04</span><h3>Consistência</h3><p>Fogo, tempo e técnica trabalhando juntos para manter o sabor.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section" aria-labelledby="process-title">
+    <div class="container process-grid">
+      <div class="process-image reveal">
+        <img src="{{ url_for('static', filename='img/ai/15_churrasqueira_a_lenha.webp') }}" alt="Churrasqueira profissional a carvão e lenha" width="1536" height="1024" loading="lazy">
+      </div>
+      <div class="process-copy reveal">
+        <p class="eyebrow"><span></span> Da escolha ao pedido</p>
+        <h2 id="process-title">Tudo começa com <em>uma boa brasa.</em></h2>
+        <ol class="process-list">
+          <li><span>1</span><div><h3>Escolha as opções</h3><p>Veja o cardápio e fale com a equipe para conferir os assados do dia.</p></div></li>
+          <li><span>2</span><div><h3>Combine os detalhes</h3><p>Confirme quantidade, acompanhamentos, retirada ou entrega.</p></div></li>
+          <li><span>3</span><div><h3>Receba e aproveite</h3><p>A gente cuida do fogo para você aproveitar a mesa.</p></div></li>
+        </ol>
+        <a class="button button--ember" href="{{ url_for('menu') }}">Escolher meu assado</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

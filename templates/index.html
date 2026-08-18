@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Assados Valério's | Assados e delivery em Jardim Matarazzo{% endblock %}
+{% block og_title %}Assados Valério's | O seu fim de semana começa na brasa{% endblock %}
+{% block description %}Frango, costela, cupim, pernil e assados especiais em Jardim Matarazzo. Delivery e retirada. Peça pelo WhatsApp: (11) 99844-9198.{% endblock %}
+
+{% block head %}
+  <link rel="preload" as="image" href="{{ url_for('static', filename='img/ai/01_hero_churrasco.webp') }}" fetchpriority="high">
+{% endblock %}
+
+{% block content %}
+  <section class="hero" aria-labelledby="hero-title">
+    <img
+      class="hero__image"
+      src="{{ url_for('static', filename='img/ai/01_hero_churrasco.webp') }}"
+      alt="Frango, costela e carnes assadas sobre a brasa"
+      width="1672"
+      height="941"
+      fetchpriority="high"
+    >
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__layout">
+      <div class="hero__content reveal is-visible">
+        <p class="eyebrow"><span></span> Assados especiais • Delivery e retirada</p>
+        <h1 id="hero-title">O seu fim de semana <em>começa na brasa.</em></h1>
+        <p class="hero__lead">Assados no fogo, sabor de casa e aquele capricho que reúne todo mundo à mesa.</p>
+        <div class="hero__actions">
+          <a class="button button--ember button--lg" href="{{ business.whatsapp_url }}" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.93L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.12l-.3-.18-3.08.8.82-3-.2-.31A8.2 8.2 0 1 1 12 20.2Zm4.5-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.4-.13-.56.12-.16.25-.63.8-.77.97-.15.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.23-.74-.65-1.23-1.45-1.38-1.7-.14-.24-.01-.37.11-.5.11-.1.25-.28.37-.42.12-.15.16-.25.25-.41.08-.16.04-.3-.02-.43-.06-.12-.56-1.33-.76-1.83-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.3-.22.25-.85.84-.85 2.04 0 1.2.87 2.35 1 2.51.12.16 1.72 2.63 4.17 3.69.58.25 1.04.4 1.4.51.58.19 1.12.16 1.54.1.47-.07 1.45-.59 1.66-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.17-.47-.29Z"></path></svg>
+            Fazer meu pedido
+          </a>
+          <a class="button button--ghost button--lg" href="{{ url_for('menu') }}">Ver o cardápio <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero__proof" aria-label="Diferenciais">
+          <li><span aria-hidden="true">✓</span> Feito na brasa</li>
+          <li><span aria-hidden="true">✓</span> Tempero da casa</li>
+          <li><span aria-hidden="true">✓</span> Entrega na região</li>
+        </ul>
+      </div>
+
+      <aside class="hero-card reveal is-visible" aria-label="Informações rápidas">
+        <p class="hero-card__label">Venha buscar ou peça</p>
+        <strong>Jardim Matarazzo</strong>
+        <p>{{ business.short_address }}</p>
+        <div class="hero-card__hours">
+          <span>Ter–Sex</span><b>11h30–15h30</b>
+          <span>Sáb–Dom</span><b>10h–16h</b>
+        </div>
+        <a href="{{ business.maps_url }}" target="_blank" rel="noopener">Traçar rota <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="benefit-strip" aria-label="O que você encontra no Assados Valério's">
+    <div class="container benefit-strip__grid">
+      <article class="benefit-strip__item reveal">
+        <span class="benefit-strip__icon" aria-hidden="true">01</span>
+        <div><strong>Assado de verdade</strong><p>Tempo, brasa e ponto certo.</p></div>
+      </article>
+      <article class="benefit-strip__item reveal">
+        <span class="benefit-strip__icon" aria-hidden="true">02</span>
+        <div><strong>Mesa completa</strong><p>Carnes, acompanhamentos e sobremesa.</p></div>
+      </article>
+      <article class="benefit-strip__item reveal">
+        <span class="benefit-strip__icon" aria-hidden="true">03</span>
+        <div><strong>Pedido fácil</strong><p>Atendimento direto pelo WhatsApp.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="destaques-title">
+    <div class="container">
+      <header class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span></span> Escolhas que fazem o domingo</p>
+          <h2 id="destaques-title">Os favoritos da <em>nossa brasa</em></h2>
+        </div>
+        <p>Do clássico frango dourado aos assados especiais: escolha o que vai reunir a sua família.</p>
+      </header>
+
+      <div class="food-grid">
+        {% for item in featured %}
+          <article class="food-card reveal">
+            <a class="food-card__image" href="{{ url_for('menu') }}#{{ item.slug }}" aria-label="Ver {{ item.name }} no cardápio">
+              <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}" width="724" height="543" loading="lazy">
+              <span>{{ item.category_label }}</span>
+            </a>
+            <div class="food-card__body">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+              <a href="https://wa.me/{{ business.phone_digits }}?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20{{ item.name|urlencode }}.%20Pode%20me%20informar%20disponibilidade%20e%20valor%3F" target="_blank" rel="noopener">Consultar no WhatsApp <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="section-cta reveal">
+        <p>Quer ver todas as opções?</p>
+        <a class="button button--dark" href="{{ url_for('menu') }}">Abrir cardápio completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-title">
+    <div class="container craft-grid">
+      <div class="craft-gallery reveal">
+        <figure class="craft-gallery__main">
+          <img src="{{ url_for('static', filename='img/ai/12_preparo_na_brasa.webp') }}" alt="Preparo artesanal de assados na churrasqueira" width="768" height="512" loading="lazy">
+        </figure>
+        <figure class="craft-gallery__small">
+          <img src="{{ url_for('static', filename='img/ai/16_carne_fatiada.webp') }}" alt="Carne assada fatiada e suculenta" width="724" height="543" loading="lazy">
+        </figure>
+        <div class="craft-stamp" aria-hidden="true"><strong>Na brasa</strong><span>com capricho</span></div>
+      </div>
+      <div class="craft-copy reveal">
+        <p class="eyebrow"><span></span> Nosso jeito de fazer</p>
+        <h2 id="craft-title">Fogo aceso, tempo certo e <em>muito cuidado.</em></h2>
+        <p>Aqui, cada assado é preparado para chegar à mesa com casquinha dourada, interior suculento e o sabor marcante da brasa.</p>
+        <ul class="check-list">
+          <li><span aria-hidden="true">✓</span><div><strong>Preparo artesanal</strong><p>Cada peça recebe atenção do começo ao fim.</p></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Ingredientes selecionados</strong><p>Combinações simples, generosas e cheias de sabor.</p></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Para qualquer tamanho de fome</strong><p>Do almoço individual à mesa da família.</p></div></li>
+        </ul>
+        <a class="text-link text-link--light" href="{{ url_for('about') }}">Conheça a nossa história <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream gallery-section" aria-labelledby="galeria-title">
+    <div class="container">
+      <header class="section-heading section-heading--center reveal">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span></span> Comida que chama gente</p>
+          <h2 id="galeria-title">Da nossa cozinha para <em>a sua mesa</em></h2>
+        </div>
+        <p>Assados, acompanhamentos e aquele toque de sobremesa para completar.</p>
+      </header>
+      <div class="photo-mosaic">
+        <figure class="photo-mosaic__wide reveal"><img src="{{ url_for('static', filename='img/ai/13_mesa_em_familia.webp') }}" alt="Mesa farta de almoço em família" width="768" height="512" loading="lazy"></figure>
+        <figure class="reveal"><img src="{{ url_for('static', filename='img/ai/15_churrasqueira_a_lenha.webp') }}" alt="Churrasqueira a lenha com brasas acesas" width="768" height="512" loading="lazy"></figure>
+        <figure class="reveal"><img src="{{ url_for('static', filename='img/ai/11_acompanhamentos.webp') }}" alt="Acompanhamentos brasileiros variados" width="724" height="543" loading="lazy"></figure>
+        <figure class="reveal"><img src="{{ url_for('static', filename='img/ai/14_pedido_para_entrega.webp') }}" alt="Pedido de assados pronto para entrega" width="768" height="512" loading="lazy"></figure>
+        <figure class="reveal"><img src="{{ url_for('static', filename='img/ai/09_pudim.webp') }}" alt="Pudim cremoso com calda de caramelo" width="724" height="543" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-section" aria-labelledby="pedido-title">
+    <img class="order-section__bg" src="{{ url_for('static', filename='img/ai/15_churrasqueira_a_lenha.webp') }}" alt="" width="1536" height="1024" loading="lazy">
+    <div class="order-section__shade" aria-hidden="true"></div>
+    <div class="container order-grid">
+      <div class="order-copy reveal">
+        <p class="eyebrow"><span></span> Seu pedido em poucos passos</p>
+        <h2 id="pedido-title">Escolha, mande a mensagem e <em>deixe o fogo com a gente.</em></h2>
+        <p>Preencha o pedido rápido. Ao enviar, você abre o WhatsApp com a mensagem pronta para confirmar disponibilidade, valores, entrega ou retirada.</p>
+        <div class="order-contact">
+          <span>Atendimento por WhatsApp</span>
+          <a href="tel:+5511998449198">{{ business.phone_display }}</a>
+        </div>
+      </div>
+      <form class="order-form reveal" action="{{ url_for('order') }}" method="post">
+        <div class="form-heading">
+          <span>Pedido rápido</span>
+          <p>Sem compromisso. Você confirma tudo no WhatsApp.</p>
+        </div>
+        <label for="order-name">Seu nome</label>
+        <input id="order-name" name="name" type="text" maxlength="80" placeholder="Como podemos chamar você?" autocomplete="name">
+
+        <label for="order-item">O que deu vontade?</label>
+        <select id="order-item" name="item">
+          <option>Quero conhecer as opções</option>
+          {% for item in menu_items %}<option>{{ item.name }}</option>{% endfor %}
+        </select>
+
+        <label for="order-day">Para quando?</label>
+        <select id="order-day" name="day">
+          <option value="">Ainda não decidi</option>
+          <option>Hoje</option>
+          <option>Amanhã</option>
+          <option>Sábado</option>
+          <option>Domingo</option>
+          <option>Outra data</option>
+        </select>
+
+        <label for="order-details">Quer acrescentar algo? <span>(opcional)</span></label>
+        <textarea id="order-details" name="details" rows="3" maxlength="500" placeholder="Quantidade, entrega ou retirada, acompanhamentos..."></textarea>
+        <button class="button button--ember button--block" type="submit">Continuar no WhatsApp <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <section class="location-preview" aria-labelledby="local-title">
+    <div class="container location-card reveal">
+      <div class="location-card__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-13A7 7 0 1 0 5 9c0 6.8 7 13 7 13Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+      </div>
+      <div>
+        <p class="eyebrow eyebrow--dark"><span></span> É pertinho</p>
+        <h2 id="local-title">Visite o Assados Valério's</h2>
+        <p>{{ business.address }}</p>
+      </div>
+      <a class="button button--dark" href="{{ business.maps_url }}" target="_blank" rel="noopener">Abrir rota no Maps <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+{% endblock %}

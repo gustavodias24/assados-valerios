@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Localização e contato | Assados Valério's{% endblock %}
+{% block og_title %}Visite o Assados Valério's em Jardim Matarazzo{% endblock %}
+{% block description %}Rua Açafrão, 15, Jardim Matarazzo, São Paulo. Veja horários, abra a rota e faça seu pedido no WhatsApp do Assados Valério's.{% endblock %}
+
+{% block content %}
+  <section class="page-hero page-hero--contact" aria-labelledby="page-title">
+    <img src="{{ url_for('static', filename='img/ai/14_pedido_para_entrega.webp') }}" alt="Pedido completo de assados e acompanhamentos" width="1536" height="1024">
+    <div class="page-hero__shade" aria-hidden="true"></div>
+    <div class="container page-hero__content reveal is-visible">
+      <p class="eyebrow"><span></span> Venha, retire ou peça</p>
+      <h1 id="page-title">Ficou fácil chegar <em>até o sabor</em></h1>
+      <p>Estamos no Jardim Matarazzo. Abra a rota, veja os horários e escolha como quer receber.</p>
+    </div>
+  </section>
+
+  <section class="section section--cream contact-section" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-copy reveal">
+        <p class="eyebrow eyebrow--dark"><span></span> Fale com a gente</p>
+        <h2 id="contact-title">Seu próximo almoço pode <em>começar aqui.</em></h2>
+        <p>Para confirmar opções, disponibilidade, valores ou área de entrega, chame diretamente no WhatsApp.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="{{ business.whatsapp_url }}" target="_blank" rel="noopener">
+            <span class="contact-card__icon contact-card__icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.93L2 22l5.2-1.36A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.12l-.3-.18-3.08.8.82-3-.2-.31A8.2 8.2 0 1 1 12 20.2Z"></path></svg>
+            </span>
+            <div><span>WhatsApp</span><strong>{{ business.phone_display }}</strong><small>Fazer pedido ou tirar dúvida</small></div>
+            <b aria-hidden="true">↗</b>
+          </a>
+          <a class="contact-card" href="{{ business.instagram_url }}" target="_blank" rel="noopener">
+            <span class="contact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+            </span>
+            <div><span>Instagram</span><strong>{{ business.instagram_handle }}</strong><small>Acompanhe as novidades</small></div>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </div>
+
+      <div class="visit-panel reveal">
+        <div class="visit-panel__top">
+          <span class="visit-panel__pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-13A7 7 0 1 0 5 9c0 6.8 7 13 7 13Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+          </span>
+          <div><span>Endereço</span><h3>{{ business.short_address }}</h3><p>São Paulo — SP</p></div>
+        </div>
+        <div class="visit-panel__route" aria-hidden="true">
+          <span class="route-dot route-dot--start"></span>
+          <span class="route-path"></span>
+          <span class="route-dot route-dot--end"></span>
+          <p>Abra a rota no seu celular</p>
+        </div>
+        <a class="button button--ember button--block" href="{{ business.maps_url }}" target="_blank" rel="noopener">Abrir no Google Maps <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours-section" aria-labelledby="hours-title">
+    <div class="container hours-grid">
+      <div class="hours-copy reveal">
+        <p class="eyebrow"><span></span> Horários</p>
+        <h2 id="hours-title">A brasa tem <em>hora certa</em></h2>
+        <p>Planeje o pedido com antecedência, principalmente para assados especiais e finais de semana.</p>
+      </div>
+      <div class="hours-table reveal">
+        <div><span>Segunda-feira</span><strong>Fechado</strong></div>
+        <div><span>Terça a sexta</span><strong>11h30 às 15h30</strong></div>
+        <div><span>Sábado</span><strong>10h às 16h</strong></div>
+        <div><span>Domingo</span><strong>10h às 16h</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-order" aria-labelledby="contact-order-title">
+    <div class="container contact-order__inner reveal">
+      <img src="{{ url_for('static', filename='img/ai/08_almoco_delivery.webp') }}" alt="Almoço brasileiro completo para entrega" width="724" height="543" loading="lazy">
+      <div>
+        <p class="eyebrow eyebrow--dark"><span></span> Sem complicação</p>
+        <h2 id="contact-order-title">Já sabe o que vai pedir?</h2>
+        <p>Conte para a equipe o que você procura e confirme tudo em uma conversa rápida.</p>
+        <a class="button button--dark" href="{{ business.whatsapp_url }}" target="_blank" rel="noopener">Começar pedido no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Página não encontrada | Assados Valério's{% endblock %}
+
+{% block content %}
+  <section class="not-found">
+    <img src="{{ url_for('static', filename='img/ai/01_hero_churrasco.webp') }}" alt="" width="1672" height="941">
+    <div class="not-found__shade" aria-hidden="true"></div>
+    <div class="container not-found__content">
+      <span>404</span>
+      <h1>Essa página saiu da grelha.</h1>
+      <p>Volte ao início para encontrar o cardápio, os horários e o nosso WhatsApp.</p>
+      <a class="button button--ember" href="{{ url_for('home') }}">Voltar ao início</a>
+    </div>
+  </section>
+{% endblock %}

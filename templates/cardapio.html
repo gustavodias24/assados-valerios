@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Cardápio | Assados Valério's{% endblock %}
+{% block og_title %}Cardápio do Assados Valério's{% endblock %}
+{% block description %}Veja frango assado, costela, cupim recheado, medalhão, pernil, refeições, acompanhamentos e sobremesas do Assados Valério's.{% endblock %}
+
+{% block content %}
+  <section class="page-hero page-hero--menu" aria-labelledby="page-title">
+    <img src="{{ url_for('static', filename='img/ai/16_carne_fatiada.webp') }}" alt="Carne fatiada recém-saída da brasa" width="1448" height="1086">
+    <div class="page-hero__shade" aria-hidden="true"></div>
+    <div class="container page-hero__content reveal is-visible">
+      <p class="eyebrow"><span></span> Escolha o seu favorito</p>
+      <h1 id="page-title">Cardápio <em>feito para reunir</em></h1>
+      <p>Consulte disponibilidade e valores pelo WhatsApp. Alguns assados especiais são preparados sob encomenda.</p>
+      <a class="button button--ember" href="{{ business.whatsapp_url }}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="category-bar" data-category-bar>
+    <div class="container category-bar__scroll" role="navigation" aria-label="Categorias do cardápio">
+      <a href="#todos" class="is-active" data-category="todos">Todos</a>
+      {% for group in grouped_menu %}<a href="#{{ group.slug }}" data-category="{{ group.slug }}">{{ group.label }}</a>{% endfor %}
+    </div>
+  </div>
+
+  <section class="section section--cream menu-page" id="todos">
+    <div class="container">
+      <header class="section-heading reveal">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span></span> Cardápio ilustrativo</p>
+          <h2>Qual vai ser o <em>pedido de hoje?</em></h2>
+        </div>
+        <p>Fale com a equipe para confirmar opções do dia, porções, valores e área de entrega.</p>
+      </header>
+
+      {% for group in grouped_menu %}
+        <section class="menu-group reveal" id="{{ group.slug }}" data-menu-group="{{ group.slug }}" aria-labelledby="heading-{{ group.slug }}">
+          <div class="menu-group__heading">
+            <span>{{ "%02d"|format(loop.index) }}</span>
+            <h3 id="heading-{{ group.slug }}">{{ group.label }}</h3>
+            <div aria-hidden="true"></div>
+          </div>
+          <div class="menu-list">
+            {% for item in group.products %}
+              <article class="menu-item" id="{{ item.slug }}">
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}" width="724" height="543" loading="lazy">
+                <div class="menu-item__copy">
+                  <span>{{ item.category_label }}</span>
+                  <h4>{{ item.name }}</h4>
+                  <p>{{ item.description }}</p>
+                  <a href="https://wa.me/{{ business.phone_digits }}?text=Ol%C3%A1%2C%20quero%20saber%20a%20disponibilidade%20e%20o%20valor%20de%20{{ item.name|urlencode }}." target="_blank" rel="noopener">
+                    Consultar opção <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+
+      <p class="menu-disclaimer reveal">As imagens são ilustrativas. Itens, acompanhamentos, tamanhos e disponibilidade podem variar. Confirme tudo no atendimento.</p>
+    </div>
+  </section>
+
+  <section class="menu-cta" aria-labelledby="menu-cta-title">
+    <img src="{{ url_for('static', filename='img/ai/14_pedido_para_entrega.webp') }}" alt="Pedido de assados pronto para entrega" width="1536" height="1024" loading="lazy">
+    <div class="menu-cta__shade" aria-hidden="true"></div>
+    <div class="container menu-cta__content reveal">
+      <p class="eyebrow"><span></span> Delivery ou retirada</p>
+      <h2 id="menu-cta-title">A mesa pode ficar completa <em>sem complicação.</em></h2>
+      <p>Chame no WhatsApp, conte para quantas pessoas é o pedido e receba a orientação da equipe.</p>
+      <div>
+        <a class="button button--ember" href="{{ business.whatsapp_url }}" target="_blank" rel="noopener">Conversar agora</a>
+        <a class="button button--ghost" href="tel:+5511998449198">Ligar {{ business.phone_display }}</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}
